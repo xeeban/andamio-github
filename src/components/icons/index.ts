@@ -62,6 +62,8 @@ export {
   TransactionIcon,
   TokenIcon,
   SignatureIcon,
+  // Integrations
+  GitHubIcon,
 } from "./entity-icons";
 
 // =============================================================================

@@ -16,6 +16,16 @@ export const env = createEnv({
     WEB3_SDK_PRIVATE_KEY: z.string().optional(),
     // UTXOS Sponsorship ID — for gasless access token migration
     UTXOS_SPONSORSHIP_ID: z.string().optional(),
+
+    // GitHub App credentials (required when integrations.github feature is enabled)
+    GITHUB_APP_ID: z.string().optional(),
+    GITHUB_APP_PRIVATE_KEY: z.string().optional(),
+    GITHUB_WEBHOOK_SECRET: z.string().optional(),
+    GITHUB_CLIENT_ID: z.string().optional(),
+    GITHUB_CLIENT_SECRET: z.string().optional(),
+
+    // Server wallet mnemonic for auto-signing low-value TXs
+    SERVER_WALLET_MNEMONIC: z.string().optional(),
   },
 
   /**
@@ -26,7 +36,9 @@ export const env = createEnv({
   client: {
     // Unified API Gateway - combines DB API, Andamioscan, and TX API
     NEXT_PUBLIC_ANDAMIO_GATEWAY_URL: z.string().url(),
-    NEXT_PUBLIC_CARDANO_NETWORK: z.enum(["mainnet", "preprod", "preview"]).default("preprod"),
+    NEXT_PUBLIC_CARDANO_NETWORK: z
+      .enum(["mainnet", "preprod", "preview"])
+      .default("preprod"),
     NEXT_PUBLIC_ACCESS_TOKEN_POLICY_ID: z.string().length(56),
     // Blockfrost project ID for social wallet TX submission (Web3/UTXOS wallets).
     // Not needed for CIP-30 browser wallets (Nami, Eternl, etc.).
@@ -34,7 +46,9 @@ export const env = createEnv({
     NEXT_PUBLIC_BLOCKFROST_PROJECT_ID: z.string().optional(),
     // UTXOS/Web3 SDK — client-side (wallet connect dialog)
     NEXT_PUBLIC_WEB3_SDK_PROJECT_ID: z.string().optional(),
-    NEXT_PUBLIC_WEB3_SDK_NETWORK: z.enum(["mainnet", "testnet"]).default("testnet"),
+    NEXT_PUBLIC_WEB3_SDK_NETWORK: z
+      .enum(["mainnet", "testnet"])
+      .default("testnet"),
   },
 
   /**
@@ -44,15 +58,25 @@ export const env = createEnv({
   runtimeEnv: {
     NODE_ENV: process.env.NODE_ENV,
     ANDAMIO_API_KEY: process.env.ANDAMIO_API_KEY,
-    NEXT_PUBLIC_ANDAMIO_GATEWAY_URL: process.env.NEXT_PUBLIC_ANDAMIO_GATEWAY_URL,
+    NEXT_PUBLIC_ANDAMIO_GATEWAY_URL:
+      process.env.NEXT_PUBLIC_ANDAMIO_GATEWAY_URL,
     NEXT_PUBLIC_CARDANO_NETWORK: process.env.NEXT_PUBLIC_CARDANO_NETWORK,
-    NEXT_PUBLIC_ACCESS_TOKEN_POLICY_ID: process.env.NEXT_PUBLIC_ACCESS_TOKEN_POLICY_ID,
-    NEXT_PUBLIC_BLOCKFROST_PROJECT_ID: process.env.NEXT_PUBLIC_BLOCKFROST_PROJECT_ID,
-    NEXT_PUBLIC_WEB3_SDK_PROJECT_ID: process.env.NEXT_PUBLIC_WEB3_SDK_PROJECT_ID,
+    NEXT_PUBLIC_ACCESS_TOKEN_POLICY_ID:
+      process.env.NEXT_PUBLIC_ACCESS_TOKEN_POLICY_ID,
+    NEXT_PUBLIC_BLOCKFROST_PROJECT_ID:
+      process.env.NEXT_PUBLIC_BLOCKFROST_PROJECT_ID,
+    NEXT_PUBLIC_WEB3_SDK_PROJECT_ID:
+      process.env.NEXT_PUBLIC_WEB3_SDK_PROJECT_ID,
     NEXT_PUBLIC_WEB3_SDK_NETWORK: process.env.NEXT_PUBLIC_WEB3_SDK_NETWORK,
     WEB3_SDK_API_KEY: process.env.WEB3_SDK_API_KEY,
     WEB3_SDK_PRIVATE_KEY: process.env.WEB3_SDK_PRIVATE_KEY,
     UTXOS_SPONSORSHIP_ID: process.env.UTXOS_SPONSORSHIP_ID,
+    GITHUB_APP_ID: process.env.GITHUB_APP_ID,
+    GITHUB_APP_PRIVATE_KEY: process.env.GITHUB_APP_PRIVATE_KEY,
+    GITHUB_WEBHOOK_SECRET: process.env.GITHUB_WEBHOOK_SECRET,
+    GITHUB_CLIENT_ID: process.env.GITHUB_CLIENT_ID,
+    GITHUB_CLIENT_SECRET: process.env.GITHUB_CLIENT_SECRET,
+    SERVER_WALLET_MNEMONIC: process.env.SERVER_WALLET_MNEMONIC,
   },
   /**
    * Run `build` or `dev` with `SKIP_ENV_VALIDATION` to skip env validation. This is especially

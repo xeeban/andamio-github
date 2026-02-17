@@ -110,3 +110,10 @@ export { Coins as TokenIcon } from "lucide-react";
 
 /** Signature - wallet/cryptographic signature verification */
 export { PenLine as SignatureIcon } from "lucide-react";
+
+// =============================================================================
+// Integration Entities
+// =============================================================================
+
+/** GitHub - GitHub integration and related features */
+export { Github as GitHubIcon } from "lucide-react";

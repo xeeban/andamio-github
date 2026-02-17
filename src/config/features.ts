@@ -61,6 +61,14 @@ export const FEATURES = {
   },
 
   /**
+   * Integrations (external service bridges)
+   */
+  integrations: {
+    /** Enable GitHub Projects ↔ Andamio bidirectional sync */
+    github: false,
+  },
+
+  /**
    * Experimental Features (use with caution)
    */
   experimental: {
@@ -78,7 +86,7 @@ export const FEATURES = {
  */
 export function isFeatureEnabled(
   category: keyof typeof FEATURES,
-  feature: string
+  feature: string,
 ): boolean {
   const categoryFeatures = FEATURES[category];
   if (typeof categoryFeatures === "object" && feature in categoryFeatures) {
@@ -90,9 +98,7 @@ export function isFeatureEnabled(
 /**
  * Get all enabled features in a category
  */
-export function getEnabledFeatures(
-  category: keyof typeof FEATURES
-): string[] {
+export function getEnabledFeatures(category: keyof typeof FEATURES): string[] {
   const categoryFeatures = FEATURES[category];
   return Object.entries(categoryFeatures)
     .filter(([, enabled]) => enabled)
