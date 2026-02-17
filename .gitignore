@@ -24,6 +24,9 @@ yarn.lock
 /prisma/db.sqlite
 /prisma/db.sqlite-journal
 db.sqlite
+/data/github-bridge.db
+/data/github-bridge.db-journal
+/data/github-bridge.db-wal
 
 # next.js
 /.next/

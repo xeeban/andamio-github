@@ -1,6 +1,6 @@
 # Development Roadmap
 
-> **Last Updated**: February 7, 2026
+> **Last Updated**: February 17, 2026
 >
 > **Strategy**: Build incrementally, test thoroughly, establish patterns that scale
 
@@ -125,7 +125,21 @@ WALLET SWITCH DETECTION ──────────────────�
   │   Closes #47
   │
   ▼
-MAINNET V2 LAUNCH ──────────────────────────────────────── 2026-02-06
+RELEASE V2.0.0 + TEMPLATE EXTRACTION ──────────────────── 2026-02-12 ✅
+  │
+  │   release v2.0.0
+  │   Divergence commit — template extraction from andamio-app-v2
+  │
+  ▼
+PHASE 3.9 HOOKS AUDIT ─────────────────────────────────── 2026-02-17 ✅
+  │
+  │   Deep audit confirms all project hooks complete
+  │   assess/claim/leave are on-chain TXs (TasksAssess,
+  │   ProjectCredentialClaim), not API mutation hooks
+  │   Zero direct API calls in components for project actions
+  │
+  ▼
+MAINNET V2 LAUNCH ──────────────────────────────────────── 2026-02-06 ✅
   │
   │   Feature backlog begins!
   │
@@ -135,38 +149,51 @@ MAINNET V2 LAUNCH ────────────────────�
 
 ### Key Dates
 
-| Date | Milestone | Status |
-|------|-----------|--------|
-| 2026-01-09 (Fri) | Go API Migration Complete | ✅ Complete |
-| 2026-01-10 (Sat) | API Coverage Audit | ✅ Complete |
-| 2026-01-12 (Mon) | V2 Preprod Rollout Begins | ✅ Complete |
-| 2026-01-13 (Tue) | Tx Loop 2 Complete, Instructor Fixes | ✅ Complete |
-| 2026-01-14 (Wed) | Andamio Pioneers Launch | ✅ Live |
-| 2026-01-15 (Wed) | Contributor Sync Testing + Issue #11 Resolved | ✅ Complete |
-| 2026-01-16 (Fri) | Final Demos | ✅ Complete |
-| **2026-01-17/18** | **V2 Gateway API Migration** | ✅ Complete |
-| **2026-01-24** | **Phase 3.8 Type Transformation** | ✅ Complete |
-| **2026-01-31** | **Andamioscan Removal** — All direct calls eliminated | ✅ Complete |
-| **2026-02-01** | **Project Workflows** (PR #111) + owner/manager fixes | ✅ Complete |
-| **2026-02-03** | **Gateway API Sync + TX UX Audit** — types regen, 6 issues closed | ✅ Complete |
-| **2026-02-03** | **Draft Task Delete Fix** — #147/#148, typed assets, TX audit 9/16 | ✅ Complete |
-| **2026-02-03** | **Contributor TX Cleanup** — All 3 contributor TXs production-ready | ✅ Complete |
-| **2026-02-04–06** | **Migration Testing Fixes** — PRs #189–#192: titles, UX copy, auth gates | ✅ Complete |
-| **2026-02-06** | **Unified Studio** (PR #193) — Persistent sidebar, split-pane layout | ✅ Complete |
-| **2026-02-07** | **Wallet Switch Detection** (PR #194) — Auto-logout, closes #47 | ✅ Complete |
-| 2026-01-16 → 2026-02-06 | V1→V2 Migration Focus (app.andamio.io) | 🔄 In Progress |
-| 2026-02-06 (Fri) | Andamio V2 Mainnet Launch | ⏳ Upcoming |
+| Date                    | Milestone                                                                | Status      |
+| ----------------------- | ------------------------------------------------------------------------ | ----------- |
+| 2026-01-09 (Fri)        | Go API Migration Complete                                                | ✅ Complete |
+| 2026-01-10 (Sat)        | API Coverage Audit                                                       | ✅ Complete |
+| 2026-01-12 (Mon)        | V2 Preprod Rollout Begins                                                | ✅ Complete |
+| 2026-01-13 (Tue)        | Tx Loop 2 Complete, Instructor Fixes                                     | ✅ Complete |
+| 2026-01-14 (Wed)        | Andamio Pioneers Launch                                                  | ✅ Live     |
+| 2026-01-15 (Wed)        | Contributor Sync Testing + Issue #11 Resolved                            | ✅ Complete |
+| 2026-01-16 (Fri)        | Final Demos                                                              | ✅ Complete |
+| **2026-01-17/18**       | **V2 Gateway API Migration**                                             | ✅ Complete |
+| **2026-01-24**          | **Phase 3.8 Type Transformation**                                        | ✅ Complete |
+| **2026-01-31**          | **Andamioscan Removal** — All direct calls eliminated                    | ✅ Complete |
+| **2026-02-01**          | **Project Workflows** (PR #111) + owner/manager fixes                    | ✅ Complete |
+| **2026-02-03**          | **Gateway API Sync + TX UX Audit** — types regen, 6 issues closed        | ✅ Complete |
+| **2026-02-03**          | **Draft Task Delete Fix** — #147/#148, typed assets, TX audit 9/16       | ✅ Complete |
+| **2026-02-03**          | **Contributor TX Cleanup** — All 3 contributor TXs production-ready      | ✅ Complete |
+| **2026-02-04–06**       | **Migration Testing Fixes** — PRs #189–#192: titles, UX copy, auth gates | ✅ Complete |
+| **2026-02-06**          | **Unified Studio** (PR #193) — Persistent sidebar, split-pane layout     | ✅ Complete |
+| **2026-02-07**          | **Wallet Switch Detection** (PR #194) — Auto-logout, closes #47          | ✅ Complete |
+| **2026-02-12**          | **Release v2.0.0** + template extraction divergence commit               | ✅ Complete |
+| **2026-02-17**          | **Phase 3.9 Hooks Audit** — all project hooks verified complete          | ✅ Complete |
+| 2026-01-16 → 2026-02-06 | V1→V2 Migration Focus (app.andamio.io)                                   | ✅ Complete |
+| 2026-02-06 (Fri)        | Andamio V2 Mainnet Launch                                                | ✅ Launched |
 
 ---
 
 ## Current Focus
 
-### 🔄 Phase 3.9: API Hooks Cleanup (In Progress)
+### 🎯 Post-Launch: Feature Backlog & Polish
+
+V2.0.0 released. All pre-launch phases complete. Current work is post-mainnet polish and package extraction.
+
+**Remaining minor items:**
+
+- 2 direct `fetch` calls in TX utility components (`pending-tx-list.tsx`, `alias-list-input.tsx`) — low priority, these are TX-layer utilities not project hooks
+- Phase 4 package extraction when ready
+
+---
+
+### ✅ Phase 3.9: API Hooks Cleanup (Complete)
 
 **Goal**: Standardize all API hooks to colocated types pattern.
 
 **Course hooks**: ✅ Complete (8 files approved)
-**Project hooks**: ⬜ Pending — 3 missing hooks (`useAssessCommitment`, `useClaimCommitment`, `useLeaveCommitment`)
+**Project hooks**: ✅ Complete (4 files) — assess/claim/leave are on-chain transactions (TasksAssess, ProjectCredentialClaim TX components), not API mutation hooks. Verified by deep audit 2026-02-17.
 
 **Tracking**: `.claude/skills/hooks-architect/PROGRESS.md`
 
@@ -177,10 +204,10 @@ MAINNET V2 LAUNCH ────────────────────�
 ```
 Phase 1: Course & Learning System ━━━━━━━━━━━━━━━━ ✅ Complete (15/15 routes)
 Phase 2: Optimization & Quality   ━━━━━━━━━━━━━━━━ ✅ Complete (Go API migrated)
-Phase 3: Project & Contribution   ━━━━━━━━━━━━━━━━ ✅ Mostly complete (30+ routes, 17/17 tx)
+Phase 3: Project & Contribution   ━━━━━━━━━━━━━━━━ ✅ Complete (30+ routes, 18/18 tx)
 Phase 3.5: V2 Gateway Migration   ━━━━━━━━━━━━━━━━ ✅ Complete (all APIs unified)
 Phase 3.8: Type Transformation    ━━━━━━━━━━━━━━━━ ✅ Complete (snake_case → camelCase)
-Phase 3.9: API Hooks Cleanup      ━━━━━━━━━━━━━━━━ 🔄 In Progress (course ✅, project ⬜)
+Phase 3.9: API Hooks Cleanup      ━━━━━━━━━━━━━━━━ ✅ Complete (course 8 files, project 4 files)
 Phase 3.10: Extract Direct Calls  ━━━━━━━━━━━━━━━━ ✅ Complete
 Phase 4: Polish & Publish         ━━━━━━━━━━━━━━━━ 🎯 Future (Post-Mainnet 2026)
 ```
@@ -193,10 +220,10 @@ Package extraction and community release.
 
 **Timeline**: 2026 (post-mainnet)
 
-| Package | Purpose | Status |
-|---------|---------|--------|
-| `@andamio/transactions` | Transaction definitions | Ready |
-| `@andamio/core` | API client, auth utilities | Planned |
-| `@andamio/ui` | shadcn extensions | Planned |
-| `@andamio/tiptap` | Editor wrapper | Planned |
-| `@andamio/mesh` | Wallet utilities | Planned |
+| Package                 | Purpose                    | Status  |
+| ----------------------- | -------------------------- | ------- |
+| `@andamio/transactions` | Transaction definitions    | Ready   |
+| `@andamio/core`         | API client, auth utilities | Planned |
+| `@andamio/ui`           | shadcn extensions          | Planned |
+| `@andamio/tiptap`       | Editor wrapper             | Planned |
+| `@andamio/mesh`         | Wallet utilities           | Planned |
