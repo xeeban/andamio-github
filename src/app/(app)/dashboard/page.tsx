@@ -64,8 +64,11 @@ export default function DashboardPage() {
   let jwtExpiration: Date | null = null;
   if (jwt) {
     try {
-      const payload = JSON.parse(atob(jwt.split(".")[1]!)) as { exp?: number };
-      if (payload.exp) {
+      const parts = jwt.split(".");
+      const payload = parts[1]
+        ? (JSON.parse(atob(parts[1])) as { exp?: number })
+        : null;
+      if (payload?.exp) {
         jwtExpiration = new Date(payload.exp * 1000);
       }
     } catch {
@@ -73,16 +76,16 @@ export default function DashboardPage() {
     }
   }
 
-  const hasAccessToken = !!user.accessTokenAlias;
+  const accessTokenAlias = user.accessTokenAlias;
 
   // No access token: show mint prompt
-  if (!hasAccessToken) {
+  if (!accessTokenAlias) {
     return (
       <div className="space-y-6">
         <AccessTokenConfirmationAlert onComplete={() => router.refresh()} />
         <GettingStarted
           isAuthenticated={isAuthenticated}
-          hasAccessToken={hasAccessToken}
+          hasAccessToken={false}
         />
         <MintAccessToken onSuccess={() => router.refresh()} />
       </div>
@@ -93,7 +96,7 @@ export default function DashboardPage() {
     <DashboardProvider>
       <div className="space-y-6">
         {/* Welcome Hero - Main identity display */}
-        <WelcomeHero accessTokenAlias={user.accessTokenAlias!} />
+        <WelcomeHero accessTokenAlias={accessTokenAlias} />
 
         {/* My Learning Section */}
         <MyLearning />
@@ -104,26 +107,26 @@ export default function DashboardPage() {
         {/* Account Details Section */}
         <div className="grid gap-6 md:grid-cols-2">
           {/* Accomplishments Card - Enrolled courses, completed courses, credentials (single API call) */}
-          <StudentAccomplishments accessTokenAlias={user.accessTokenAlias} />
+          <StudentAccomplishments accessTokenAlias={accessTokenAlias} />
           {/* Pending Reviews Card - Shows on-chain pending assessments for teachers */}
-          <PendingReviewsSummary accessTokenAlias={user.accessTokenAlias} />
+          <PendingReviewsSummary accessTokenAlias={accessTokenAlias} />
           {/* Contributing Projects Card - Shows on-chain project contributions */}
-          <ContributingProjectsSummary accessTokenAlias={user.accessTokenAlias} />
+          <ContributingProjectsSummary accessTokenAlias={accessTokenAlias} />
           {/* Managing Projects Card - Shows projects user is a manager of (only if any) */}
-          <ManagingProjectsSummary accessTokenAlias={user.accessTokenAlias} />
+          <ManagingProjectsSummary accessTokenAlias={accessTokenAlias} />
           {/* Pending Assessments Card - Shows pending task submissions for project managers */}
-          <PendingAssessmentsSummary accessTokenAlias={user.accessTokenAlias} />
+          <PendingAssessmentsSummary accessTokenAlias={accessTokenAlias} />
           {/* Owned Courses Card - Shows on-chain courses user owns/created */}
-          <OwnedCoursesSummary accessTokenAlias={user.accessTokenAlias} />
+          <OwnedCoursesSummary accessTokenAlias={accessTokenAlias} />
           {/* Wallet & Session Card */}
           <AccountDetailsCard
             cardanoBech32Addr={user.cardanoBech32Addr}
-            accessTokenAlias={user.accessTokenAlias}
+            accessTokenAlias={accessTokenAlias}
             jwtExpiration={jwtExpiration}
           />
 
           {/* On-Chain Data Card - Live blockchain data from Andamioscan */}
-          <OnChainStatus accessTokenAlias={user.accessTokenAlias} />
+          <OnChainStatus accessTokenAlias={accessTokenAlias} />
         </div>
       </div>
     </DashboardProvider>
